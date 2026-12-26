@@ -10,7 +10,7 @@
   .wrap { max-width:520px; margin:0 auto; }
   h1 { font-size:22px; margin:4px 0 12px; }
   #today { background:#2f5d50; color:#fff; border-radius:12px; padding:14px 16px; margin-bottom:12px; }
-  #months { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-bottom:12px; }
+  #months { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-bottom:4px; padding:8px 0; position:sticky; top:0; z-index:1; background:#faf8f3; }
   button { font-size:17px; padding:8px 12px; border:1px solid #2f5d50; border-radius:20px; background:#fff; color:#2f5d50; }
   #months button { padding:8px 0; white-space:nowrap; }
   button.on { background:#2f5d50; color:#fff; }
@@ -70,7 +70,13 @@
     const b = document.createElement('button');
     b.textContent = m + '월';
     b.dataset.m = m;
-    b.onclick = () => show(m);
+    b.onclick = () => {
+      show(m);
+      // 아래로 내려간 상태에서 월을 바꾸면 그 달의 첫 주부터 보이게 함
+      const bar = document.getElementById('months');
+      const gap = document.getElementById('list').getBoundingClientRect().top - bar.offsetHeight - 4;
+      if (gap < 0) window.scrollBy(0, gap);
+    };
     document.getElementById('months').appendChild(b);
   }
   show(today.startsWith('2027') && +today.slice(5,7) >= 2 ? +today.slice(5,7) : 2);
